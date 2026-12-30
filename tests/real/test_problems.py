@@ -35,7 +35,7 @@ def test_normal_use_is_silent(micro, folder):
 
 def test_a_missing_key_is_said_once(micro, folder):
     configured(folder, "debug = false")
-    with Watch(micro, folder, upload=True, env={"FAKE_CLI_EXIT": "104", "TEST_MESSAGE_SECONDS": "0.5"}) as it:
+    with Watch(micro, folder, upload=True, env={"FAKE_CLI_EXIT": "104", "TEST_MESSAGE_SECONDS": "3"}) as it:
         it.shows(NO_KEY)
         until(lambda: NO_KEY not in it.editor.screen(), "the message stayed")
         it.type("x")
@@ -73,7 +73,7 @@ def test_messages_wait_for_a_prompt(micro, folder):
 
 
 def test_the_old_plugin_stops_everything(micro, folder):
-    with Watch(micro, folder, others=other_plugin(folder, "wakatime"), env={"TEST_MESSAGE_SECONDS": "0.5"}) as it:
+    with Watch(micro, folder, others=other_plugin(folder, "wakatime"), env={"TEST_MESSAGE_SECONDS": "3"}) as it:
         it.shows(OLD_PLUGIN)
         until(lambda: OLD_PLUGIN not in it.editor.screen(), "the message stayed")
         it.type("x")
