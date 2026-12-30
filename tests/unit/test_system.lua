@@ -322,9 +322,9 @@ suite("system", {
     local folder = scratch()
     setenv("HACKATIME_OLD", "old")
     setenv("HACKATIME_KEPT", "kept é")
-    local script = 'read x; echo "[$x] $HACKATIME_OLD $HACKATIME_KEPT $HACKATIME_NEW $(cut -d" " -f6 /proc/$$/stat) $$" > "$1/part"; mv "$1/part" "$1/out"'
+    local script = 'read x; echo "[$x] $HACKATIME_OLD $HACKATIME_KEPT $HACKATIME_NEW $("$2" -I -c "import os; print(os.getsid(0))") $$" > "$1/part"; mv "$1/part" "$1/out"'
     local values = { HACKATIME_OLD = "new", HACKATIME_NEW = "a=b 🎉" }
-    expect(system().detach("/bin/sh", { "-c", script, "sh", folder }, values), true)
+    expect(system().detach("/bin/sh", { "-c", script, "sh", folder, PYTHON }, values), true)
     expect(gos.Getenv("HACKATIME_OLD"), "old")
     return eventually(function()
       return contents(folder .. "/out")
