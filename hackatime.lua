@@ -2,6 +2,41 @@ VERSION = "1.0.0"
 
 local globals, plugin = _G, _M
 
+local function load_parts()
+  local microconfig = import("micro/config")
+  local gos = import("os")
+  local ioutil = import("io/ioutil")
+  local filepath = import("path/filepath")
+  local util = import("micro/util")
+
+  local function has(...)
+    local _, missing = gos.Stat(filepath.Join(...))
+    return not missing
+  end
+
+  local plug = filepath.Join(microconfig.ConfigDir, "plug")
+  local folders = ioutil.ReadDir(plug)
+  for i = 1, #folders do
+    local folder = filepath.Join(plug, folders[i]:Name())
+    local parts = filepath.Join(folder, "src")
+    if has(folder, "hackatime.lua") and has(parts, "system.lua") then
+      local files = ioutil.ReadDir(parts)
+      for j = 1, #files do
+        local name = files[j]:Name():match("^(.+)%.lua$")
+        if name then
+          local data, unreadable = ioutil.ReadFile(filepath.Join(parts, name .. ".lua"))
+          assert(not unreadable, name .. ".lua could not be read")
+          setfenv(assert(loadstring(util.String(data), name)), plugin)()
+        end
+      end
+      return
+    end
+  end
+  error("the src folder is missing, install the plugin again")
+end
+
+load_parts()
+
 local running, can_run = false, false
 
 local function safely(fn)

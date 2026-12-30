@@ -152,7 +152,7 @@ if os.environ.get("MICRO_OLD"):
                 ["a.txt"],
                 home=str(place / "home"),
                 config_dir=str(place / "config"),
-                plugins={"hackatime": sorted(TESTS.parent.glob("*.lua"))},
+                plugins={"hackatime": [TESTS.parent / "hackatime.lua", TESTS.parent / "src"]},
                 cwd=str(place),
             )
             try:

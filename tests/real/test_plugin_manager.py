@@ -12,7 +12,7 @@ from watch import TESTS, same, until
 
 ROOT = TESTS.parent
 VERSION = re.search(r'^VERSION = "([\d.]+)"$', (ROOT / "hackatime.lua").read_text(encoding="utf-8"), re.M).group(1)
-PARTS = ["*.lua", "repo.json", "README.md", "LICENSE", "help/*", "tests/*.py", "tests/unit/*", "tests/real/*"]
+PARTS = ["*.lua", "src/*", "repo.json", "README.md", "LICENSE", "help/*", "tests/*.py", "tests/unit/*", "tests/real/*"]
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -108,6 +108,15 @@ def test_installing_and_updating(micro, folder):
         same(sorted(store.installed()), sorted(second), said)
         same(store.installed(), second)
         shows_version(store, folder, "1.0.1")
+
+
+def test_a_folder_with_another_name_works(micro, folder):
+    with Store(micro, folder) as store:
+        store.release("1.0.0")
+        store.run("install", "hackatime")
+        (store.plugin.parent / "aaa").mkdir()
+        store.plugin.rename(store.plugin.parent / "micro-hackatime")
+        shows_version(store, folder, "1.0.0")
 
 
 def test_removing(micro, folder):

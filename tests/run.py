@@ -48,7 +48,7 @@ def run_unit(micro, wanted, report):
         results = base / "results"
         scratch = base / "scratch"
         scratch.mkdir()
-        plugin = sorted(path for path in ROOT.glob("*.lua") if path.name != "hackatime.lua")
+        plugin = sorted((ROOT / "src").glob("*.lua"))
         editor = Micro(
             micro,
             home=str(base / "home"),

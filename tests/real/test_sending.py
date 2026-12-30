@@ -11,7 +11,7 @@ WINDOWS = os.name == "nt"
 PATIENCE = 30 if WINDOWS else 3
 TESTS = Path(__file__).resolve().parent.parent
 PLUGIN = [
-    *(path for path in sorted(TESTS.parent.glob("*.lua")) if path.name != "hackatime.lua"),
+    *sorted((TESTS.parent / "src").glob("*.lua")),
     TESTS / "real" / "sending.lua",
 ]
 AWKWARD = [

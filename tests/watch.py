@@ -51,7 +51,7 @@ class Watch:
         if upload:
             environment["TEST_UPLOAD"] = "yes"
         environment.update(env or {})
-        plugin = [*sorted(TESTS.parent.glob("*.lua")), TESTS.parent / "help", TESTS / "real" / "watching.lua"]
+        plugin = [TESTS.parent / "hackatime.lua", TESTS.parent / "src", TESTS.parent / "help", TESTS / "real" / "watching.lua"]
         self.editor = Micro(
             micro,
             list(files[:1]) if args is None else args,

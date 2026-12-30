@@ -17,7 +17,7 @@ from watch import read_lines, same, until
 
 WINDOWS = os.name == "nt"
 TESTS = Path(__file__).resolve().parent.parent
-PLUGIN = [*sorted(TESTS.parent.glob("*.lua")), TESTS / "real" / "uploader.lua"]
+PLUGIN = [TESTS.parent / "hackatime.lua", TESTS.parent / "src", TESTS / "real" / "uploader.lua"]
 MACHINES = {"x86_64": "amd64", "amd64": "amd64", "aarch64": "arm64", "arm64": "arm64"}
 NAME = f"hackatime-cli-{platform.system().lower()}-{MACHINES[platform.machine().lower()]}"
 EXE = ".exe" if WINDOWS else ""
