@@ -1,0 +1,18 @@
+[
+  {
+    "Name": "hackatime",
+    "Description": "Records your coding time in Micro for Hackatime",
+    "Author": "Hack Club",
+    "Website": "https://hackatime.hackclub.com",
+    "Tags": ["hackatime", "time", "tracking"],
+    "Versions": [
+      {
+        "Version": "1.0.0",
+        "Url": "https://github.com/hackclub/micro-hackatime/archive/refs/tags/v1.0.0.zip",
+        "Require": {
+          "micro": ">=2.0.14"
+        }
+      }
+    ]
+  }
+]
